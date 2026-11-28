@@ -19,6 +19,14 @@ Para gerar a versão de produção:
 npm run build
 ```
 
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` publica a aplicacao no GitHub Pages quando ha um push para `main`. Tambem pode ser iniciado manualmente pela aba **Actions**. O build usa o caminho `/consulta-cnpj/`, que corresponde ao nome deste repositorio.
+
+Na primeira publicacao, abra **Settings -> Pages** no repositorio e escolha **GitHub Actions** como fonte de publicacao. O endereco esperado e `https://paulovargas.github.io/consulta-cnpj/`.
+
+Para gerar localmente os arquivos de publicacao, execute `npm run build:gh-pages`. Os arquivos gerados ficam em `dist/consulta-cnpj/browser/`.
+
 ## Estrutura do projeto
 
 ```text
