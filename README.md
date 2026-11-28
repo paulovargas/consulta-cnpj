@@ -1,30 +1,47 @@
-﻿# Consulta CNPJ
+# Consulta CNPJ
 
-Aplicação Angular para consulta de dados cadastrais de empresas. A integração será feita com a API Consulta WS.
+Aplicação Angular para consultar e apresentar dados cadastrais de empresas brasileiras. A integração configurada usa a API pública do **CNPJ.ws** (`publica.cnpj.ws`), que fornece os dados no formato CNPJ.ws. Ela não está configurada para a API ReceitaWS.
 
-## Estrutura
+## Executar localmente
+
+Instale as dependências e inicie o servidor de desenvolvimento:
+
+```bash
+npm install
+npm start
+```
+
+O Angular CLI disponibiliza a aplicação em `http://localhost:4200/`.
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+```
+
+## Estrutura do projeto
 
 ```text
 src/app/
 ├── core/
-│   ├── config/       # Configurações compartilhadas, como URL da API
-│   └── services/     # Integrações HTTP e serviços da aplicação
+│   ├── config/       # URL base e configuração da API
+│   └── services/     # Comunicação HTTP com serviços externos
 ├── features/
 │   └── consulta-cnpj/
-│       ├── models/   # Tipos de domínio da consulta
+│       ├── models/   # Tipos para a resposta da API
 │       └── pages/    # Tela de consulta e estilos
 ├── shared/
-│   └── components/   # Componentes reutilizáveis entre funcionalidades
-├── app.config.ts
-├── app.routes.ts
-└── app.ts
+│   └── components/   # Componentes reutilizáveis
+├── app.config.ts     # Provedores Angular
+├── app.routes.ts     # Rotas da aplicação
+└── app.ts            # Componente raiz
 ```
 
-## Próximos passos para implementar a integração
+## Integração com CNPJ.ws
 
-1. Defina `consultaWsUrl` em `src/app/core/config/api.config.ts`.
-2. Confira o caminho/método esperado pela API em `ConsultaCnpjService`.
-3. Ajuste `Empresa` ao formato real da resposta da Consulta WS.
-4. Execute a aplicação com `npm start`.
+- A URL base está em `src/app/core/config/api.config.ts` e está configurada como `https://publica.cnpj.ws/cnpj`.
+- `ConsultaCnpjService` faz uma requisição `GET` acrescentando o CNPJ informado à URL.
+- O formato da resposta está descrito em `src/app/features/consulta-cnpj/models/empresa.model.ts`.
+- A tela lê os dados cadastrais dentro do objeto `estabelecimento`; por exemplo, nome fantasia, situação, atividade principal, cidade, estado e endereço.
 
-A URL e o formato da resposta precisam ser confirmados com a documentação ou credenciais da API. Não coloque chaves privadas no código do frontend; use um backend para proteger segredos.
+Se o provedor ou o contrato da API mudar, atualize a configuração, o serviço e o modelo conforme a documentação do provedor escolhido. Não coloque credenciais privadas no código do frontend; mantenha segredos em um backend.
