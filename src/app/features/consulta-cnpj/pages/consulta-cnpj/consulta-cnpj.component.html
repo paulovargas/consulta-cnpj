@@ -1,0 +1,26 @@
+<main class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Início Consulta CNPJ"><span class="brand-mark">C</span><span>consulta<span class="brand-light">.cnpj</span></span></a>
+    <nav aria-label="Navegação principal"><a href="#inicio" class="active">Consultar</a><a href="#sobre">Sobre o projeto</a></nav>
+    <a class="github-link" href="https://github.com" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <section class="hero" id="inicio">
+    <div class="eyebrow"><span class="pulse"></span> DADOS EMPRESARIAIS EM UM SÓ LUGAR</div>
+    <h1>Conheça uma empresa<br>pelo <span>CNPJ.</span></h1>
+    <p class="hero-copy">Consulte informações cadastrais de empresas brasileiras de forma simples, rápida e gratuita.</p>
+    <form class="search-card" (submit)="consultar($event)">
+      <label for="cnpj">CNPJ da empresa</label>
+      <div class="input-row"><span class="search-icon" aria-hidden="true">⌕</span><input id="cnpj" name="cnpj" [value]="cnpj()" (input)="onInput($event)" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18" [disabled]="loading()" /><button type="submit" [disabled]="loading() || digits().length !== 14"><span>{{ loading() ? 'Consultando…' : 'Consultar CNPJ' }}</span><span aria-hidden="true">→</span></button></div>
+      <div class="form-foot"><span><span class="lock">⌑</span> Seus dados são consultados com segurança</span><span>{{ digits().length }}/14 dígitos</span></div>
+    </form>
+    @if (error()) { <div class="notice error" role="alert"><span>!</span>{{ error() }}</div> }
+    @if (result(); as empresa) {
+      <section class="result-card" aria-live="polite"><div class="result-head"><div><span class="result-label">RESULTADO DA CONSULTA</span><h2>{{ empresa.razao_social || empresa.nome || 'Empresa encontrada' }}</h2></div><span class="status">{{ empresa.descricao_situacao_cadastral || 'Cadastro consultado' }}</span></div>
+        <div class="result-grid"><div><small>Nome fantasia</small><strong>{{ empresa.nome_fantasia || '—' }}</strong></div><div><small>CNPJ</small><strong>{{ formatCnpj(empresa.cnpj || digits()) }}</strong></div><div><small>Atividade principal</small><strong>{{ empresa.cnae_fiscal_descricao || '—' }}</strong></div><div><small>Município / UF</small><strong>{{ empresa.municipio || '—' }}{{ empresa.uf ? ' / ' + empresa.uf : '' }}</strong></div><div class="wide"><small>Endereço</small><strong>{{ endereco(empresa) }}</strong></div></div>
+        <p class="result-foot">Informações fornecidas pela Consulta WS. Confira os dados na fonte oficial antes de tomar decisões.</p>
+      </section>
+    }
+  </section>
+  <section class="features" id="sobre"><div class="section-title"><span>FEITO PARA SER SIMPLES</span><h2>Informação que ajuda<br>você a seguir em frente.</h2></div><div class="feature-grid"><article><span class="feature-icon violet">⌕</span><h3>Busca rápida</h3><p>Encontre os dados de uma empresa usando apenas o número do CNPJ.</p></article><article><span class="feature-icon green">▤</span><h3>Dados organizados</h3><p>Informações cadastrais apresentadas de um jeito claro e fácil de consultar.</p></article><article><span class="feature-icon orange">◇</span><h3>Simples e gratuito</h3><p>Uma ferramenta direta ao ponto, sem complicação para acessar os dados.</p></article></div></section>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">C</span><span>consulta<span class="brand-light">.cnpj</span></span></a><span>Projeto de portfólio • Dados via Consulta WS</span></footer>
+</main>
