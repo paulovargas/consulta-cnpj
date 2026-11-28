@@ -2,6 +2,9 @@
 
 Aplicação Angular para consultar e apresentar dados cadastrais de empresas brasileiras. A integração configurada usa a API pública do **CNPJ.ws** (`publica.cnpj.ws`), que fornece os dados no formato CNPJ.ws. Ela não está configurada para a API ReceitaWS.
 
+- Aplicacao publicada: https://paulovargas.github.io/consulta-cnpj/
+- Repositorio: https://github.com/paulovargas/consulta-cnpj
+
 ## Executar localmente
 
 Instale as dependências e inicie o servidor de desenvolvimento:
