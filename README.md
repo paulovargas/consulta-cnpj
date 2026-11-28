@@ -1,58 +1,70 @@
 # Consulta CNPJ
 
-Aplicação Angular para consultar e apresentar dados cadastrais de empresas brasileiras. A integração configurada usa a API pública do **CNPJ.ws** (`publica.cnpj.ws`), que fornece os dados no formato CNPJ.ws. Ela não está configurada para a API ReceitaWS.
+Aplicação web para consultar e visualizar dados cadastrais de empresas brasileiras usando a API pública do [CNPJ.ws](https://publica.cnpj.ws/).
 
-- Aplicacao publicada: https://paulovargas.github.io/consulta-cnpj/
-- Repositorio: https://github.com/paulovargas/consulta-cnpj
+**[Acessar aplicação](https://paulovargas.github.io/consulta-cnpj/)** · **[Ver código-fonte](https://github.com/paulovargas/consulta-cnpj)**
+
+## Sobre o projeto
+
+Este projeto demonstra a construção de uma aplicação Angular organizada por funcionalidades, com uma interface responsiva e integração HTTP com uma API externa. A tela apresenta os dados empresariais em seções claras a partir da resposta da consulta.
+
+## Funcionalidades
+
+- Entrada de CNPJ com formatação e limite de 14 dígitos.
+- Estados de carregamento e mensagens de erro durante a consulta.
+- Exibição da razão social, nome fantasia, situação cadastral, atividade principal, endereço, município, UF, porte e natureza jurídica.
+- Layout responsivo para telas menores.
+
+## Tecnologias
+
+- Angular 22
+- TypeScript
+- Angular Signals para estado da tela
+- HttpClient e RxJS para a chamada HTTP
+- GitHub Actions e GitHub Pages para publicação
+
+## Organização do código
+
+```text
+src/app/
+├── core/
+│   ├── config/       # Configuração da URL da API
+│   └── services/     # Serviço de consulta HTTP
+├── features/
+│   └── consulta-cnpj/
+│       ├── models/   # Modelo da resposta da API
+│       └── pages/    # Tela de consulta
+└── shared/
+    └── components/   # Componentes reutilizáveis
+```
+
+A URL base da API está em `src/app/core/config/api.config.ts`. A chamada HTTP fica em `ConsultaCnpjService`, e o modelo acompanha a estrutura de resposta do CNPJ.ws, incluindo os dados do estabelecimento.
 
 ## Executar localmente
 
-Instale as dependências e inicie o servidor de desenvolvimento:
+Requer Node.js e npm instalados.
 
 ```bash
 npm install
 npm start
 ```
 
-O Angular CLI disponibiliza a aplicação em `http://localhost:4200/`.
+A aplicação estará disponível em `http://localhost:4200/`.
 
-Para gerar a versão de produção:
+Para gerar um build local:
 
 ```bash
 npm run build
 ```
 
-## Publicar no GitHub Pages
+## Publicação
 
-O workflow `.github/workflows/deploy.yml` publica a aplicacao no GitHub Pages quando ha um push para `main`. Tambem pode ser iniciado manualmente pela aba **Actions**. O build usa o caminho `/consulta-cnpj/`, que corresponde ao nome deste repositorio.
+O projeto é publicado no [GitHub Pages](https://paulovargas.github.io/consulta-cnpj/). O workflow em `.github/workflows/deploy.yml` compila e publica a aplicação após pushes na branch `main`.
 
-Na primeira publicacao, abra **Settings -> Pages** no repositorio e escolha **GitHub Actions** como fonte de publicacao. O endereco esperado e `https://paulovargas.github.io/consulta-cnpj/`.
+Para gerar localmente o build com o caminho base do Pages:
 
-Para gerar localmente os arquivos de publicacao, execute `npm run build:gh-pages`. Os arquivos gerados ficam em `dist/consulta-cnpj/browser/`.
-
-## Estrutura do projeto
-
-```text
-src/app/
-├── core/
-│   ├── config/       # URL base e configuração da API
-│   └── services/     # Comunicação HTTP com serviços externos
-├── features/
-│   └── consulta-cnpj/
-│       ├── models/   # Tipos para a resposta da API
-│       └── pages/    # Tela de consulta e estilos
-├── shared/
-│   └── components/   # Componentes reutilizáveis
-├── app.config.ts     # Provedores Angular
-├── app.routes.ts     # Rotas da aplicação
-└── app.ts            # Componente raiz
+```bash
+npm run build:gh-pages
 ```
 
-## Integração com CNPJ.ws
-
-- A URL base está em `src/app/core/config/api.config.ts` e está configurada como `https://publica.cnpj.ws/cnpj`.
-- `ConsultaCnpjService` faz uma requisição `GET` acrescentando o CNPJ informado à URL.
-- O formato da resposta está descrito em `src/app/features/consulta-cnpj/models/empresa.model.ts`.
-- A tela lê os dados cadastrais dentro do objeto `estabelecimento`; por exemplo, nome fantasia, situação, atividade principal, cidade, estado e endereço.
-
-Se o provedor ou o contrato da API mudar, atualize a configuração, o serviço e o modelo conforme a documentação do provedor escolhido. Não coloque credenciais privadas no código do frontend; mantenha segredos em um backend.
+O diretório de publicação é `dist/consulta-cnpj/browser/`.
