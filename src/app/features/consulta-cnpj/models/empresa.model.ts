@@ -1,16 +1,22 @@
-/** Dados cadastrais usados pela tela de consulta. Ajuste ao contrato da API Consulta WS. */
+/** Formato retornado pela API Consulta WS. */
 export interface Empresa {
-  cnpj?: string;
-  razao_social?: string;
-  nome?: string;
-  nome_fantasia?: string;
-  descricao_situacao_cadastral?: string;
-  cnae_fiscal_descricao?: string;
-  municipio?: string;
-  uf?: string;
-  logradouro?: string;
-  numero?: string;
-  complemento?: string;
-  bairro?: string;
-  cep?: string;
+  cnpj_raiz: string;
+  razao_social: string;
+  capital_social: string;
+  porte?: { id: string; descricao: string };
+  natureza_juridica?: { id: string; descricao: string };
+  estabelecimento?: {
+    cnpj: string;
+    nome_fantasia: string | null;
+    situacao_cadastral: string;
+    tipo_logradouro?: string | null;
+    logradouro?: string | null;
+    numero?: string | null;
+    complemento?: string | null;
+    bairro?: string | null;
+    cep?: string | null;
+    atividade_principal?: { descricao: string };
+    estado?: { sigla: string; nome: string };
+    cidade?: { nome: string };
+  };
 }

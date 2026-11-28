@@ -44,6 +44,16 @@ export class ConsultaCnpjComponent {
   }
 
   protected endereco(empresa: Empresa): string {
-    return [empresa.logradouro, empresa.numero, empresa.complemento, empresa.bairro, empresa.cep].filter(Boolean).join(', ') || '—';
+    const estabelecimento = empresa.estabelecimento;
+    if (!estabelecimento) return '—';
+
+    return [
+      estabelecimento.tipo_logradouro,
+      estabelecimento.logradouro,
+      estabelecimento.numero,
+      estabelecimento.complemento,
+      estabelecimento.bairro,
+      estabelecimento.cep,
+    ].filter(Boolean).join(', ') || '—';
   }
 }
